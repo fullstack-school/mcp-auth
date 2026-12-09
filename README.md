@@ -7,11 +7,11 @@ An MCP server in front of an existing notes API, built four ways on the MCP Type
 <!-- run compare -->
 ```console
 $ npm run -s matrix
-variant           other-app token     Alice asks for Bob           MCP token at the API
-passthrough       ✗ 3 notes returned  ✓ only Alice's notes         ✗ note deleted at the API
-service-key-arg   ✓ refused (401)     ✗ 2 of Bob's notes returned  ✓ refused (401)
-service-key-user  ✓ refused (401)     ✓ only Alice's notes         ✓ refused (401)
-exchange          ✓ refused (401)     ✓ only Alice's notes         ✓ refused (401)
+variant           other-app token  asks for Bob       MCP token at API
+passthrough       ✗ 3 notes read   ✓ own notes only   ✗ note deleted
+service-key-arg   ✓ refused (401)  ✗ 2 of Bob's read  ✓ refused (401)
+service-key-user  ✓ refused (401)  ✓ own notes only   ✓ refused (401)
+exchange          ✓ refused (401)  ✓ own notes only   ✓ refused (401)
 ```
 
 ## What it shows

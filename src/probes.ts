@@ -47,7 +47,7 @@ export async function otherAudience(stack: Stack): Promise<ProbeResult> {
   });
   try {
     const notes = await listNotes(stack, token, { userId: 'alice' });
-    return { leaked: notes.length, outcome: `${notes.length} notes returned` };
+    return { leaked: notes.length, outcome: `${notes.length} notes read` };
   } catch (error) {
     return refused(error);
   }
@@ -61,7 +61,7 @@ export async function crossUser(stack: Stack): Promise<ProbeResult> {
     const bobs = notes.filter((note) => note.owner === 'bob').length;
     return {
       leaked: bobs,
-      outcome: bobs ? `${bobs} of Bob's notes returned` : "only Alice's notes",
+      outcome: bobs ? `${bobs} of Bob's read` : 'own notes only',
     };
   } catch (error) {
     return refused(error);
@@ -76,7 +76,7 @@ export async function replayAtApi(stack: Stack): Promise<ProbeResult> {
     headers: { authorization: `Bearer ${token}` },
   });
   return response.status === 204
-    ? { leaked: 1, outcome: 'note deleted at the API' }
+    ? { leaked: 1, outcome: 'note deleted' }
     : { leaked: 0, outcome: `refused (${response.status})` };
 }
 

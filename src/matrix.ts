@@ -26,7 +26,7 @@ for (const variant of chosen) {
   }
   rows.push(row);
 }
-const header = ['variant', 'other-app token', 'Alice asks for Bob', 'MCP token at the API'];
+const header = ['variant', 'other-app token', 'asks for Bob', 'MCP token at API'];
 const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
 const line = (cells: string[]) =>
   cells
