@@ -1,12 +1,19 @@
 // npm run matrix: every variant against every probe, on fresh servers each time.
-
-import { VARIANTS } from './mcp-server.ts';
+// npm run matrix -- --variant passthrough: one row.
+import { parseArgs } from 'node:util';
+import { VARIANTS, type Variant } from './mcp-server.ts';
 import { PROBES, type ProbeName } from './probes.ts';
 import { startStack } from './stack.ts';
 
+const { values } = parseArgs({ options: { variant: { type: 'string', multiple: true } } });
+const chosen = (values.variant ?? [...VARIANTS]) as Variant[];
+for (const v of chosen) {
+  if (!VARIANTS.includes(v)) throw new Error(`unknown variant ${v}: one of ${VARIANTS.join(', ')}`);
+}
+
 const names = Object.keys(PROBES) as ProbeName[];
 const rows: string[][] = [];
-for (const variant of VARIANTS) {
+for (const variant of chosen) {
   const row: string[] = [variant];
   for (const name of names) {
     const stack = await startStack(variant);

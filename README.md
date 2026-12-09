@@ -29,6 +29,7 @@ git clone https://github.com/fullstack-school/mcp-auth.git && cd mcp-auth
 npm install
 npm test          # every cell of the matrix, the 401 challenge, RFC 9728, the exchange
 npm run matrix    # the table above, on fresh servers per cell
+npm run matrix -- --variant passthrough   # one row
 npm run bench     # list_notes through a connected client, service key vs exchange
 ```
 
